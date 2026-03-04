@@ -65,11 +65,7 @@
 
     /* ===== SITE HEADER ===== */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
       background: var(--white);
-      box-shadow: 0 2px 16px rgba(12,31,63,0.1);
     }
     .header-top {
       display: flex;
@@ -107,6 +103,10 @@
       justify-content: center;
       gap: 0;
       background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(12,31,63,0.08);
       overflow-x: auto;
       scrollbar-width: none;
     }
