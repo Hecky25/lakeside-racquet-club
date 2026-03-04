@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakeside Racquet Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:        #0C1F3F;
+      --navy-light:  #162d58;
+      --green:       #2D6A2D;
+      --green-light: #3a8a3a;
+      --teal:        #1A7A7A;
+      --white:       #FFFFFF;
+      --cream:       #F7F5F0;
+      --cream-dark:  #EDE9E0;
+      --gray:        #6B7280;
+      --dark-text:   #1a1a2e;
+      --radius:      10px;
+      --shadow:      0 4px 20px rgba(12,31,63,0.1);
+      --shadow-lg:   0 12px 40px rgba(12,31,63,0.15);
+      --transition:  0.25s ease;
+    }
+    html { font-size: 16px; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--dark-text); background: var(--white); line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-green:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+    /* ===== SITE HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 2px 16px rgba(12,31,63,0.1);
+    }
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 32px 16px;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .header-logo img {
+      height: 300px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .header-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .header-est {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ===== TAB BAR ===== */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      background: var(--white);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-link {
+      display: inline-block;
+      padding: 16px 22px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      border-bottom: 3px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .tab-link:hover { color: var(--navy); }
+    .tab-link.active { color: var(--navy); border-bottom-color: var(--green); }
+
+    /* Mobile hamburger */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .mobile-tab-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--cream-dark);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--cream-dark);
+      background: none;
+      border-top: none; border-left: none; border-right: none;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: color var(--transition), background var(--transition);
+    }
+    .mobile-menu button:hover { color: var(--green); background: rgba(45,106,45,0.04); }
+    .mobile-menu button.active { color: var(--green); }
+
+    /* ===== PAGE SECTIONS ===== */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    /* ===== HOME ===== */
+    .home-banner {
+      width: 100%;
+      height: 440px;
+      background: linear-gradient(160deg, #0C1F3F 0%, #0A3040 50%, #1A6060 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .home-banner::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(transparent, rgba(26,96,96,0.3));
+    }
+    .home-banner-content { position: relative; z-index: 1; }
+    .home-banner h2 {
+      font-size: 3rem;
+      color: var(--white);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .home-banner p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+    }
+    .home-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--cream-dark);
+      border-top: 1px solid var(--cream-dark);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .home-stat {
+      background: var(--white);
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .home-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .home-stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .home-welcome {
+      padding: 72px 32px;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .home-welcome h3 { font-size: 2rem; color: var(--navy); margin-bottom: 16px; }
+    .home-welcome p { font-size: 1rem; color: var(--gray); line-height: 1.8; margin-bottom: 28px; }
+    .home-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--cream-dark);
+      border-top: 1px solid var(--cream-dark);
+    }
+    .home-card {
+      background: var(--white);
+      padding: 36px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .home-card:hover { background: var(--cream); }
+    .home-card-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .home-card h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+    .home-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    /* ===== ABOUT ===== */
+    .about-section { padding: 72px 32px; }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .about-inner h2 { font-size: 2.4rem; color: var(--navy); margin-bottom: 20px; }
+    .about-inner p { font-size: 0.98rem; color: var(--gray); line-height: 1.8; margin-bottom: 14px; }
+    .about-photo {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #0C1F3F 0%, #1A4A4A 60%, #2D6A2D 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .about-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+    }
+    .astat { text-align: center; }
+    .astat-num { font-family: 'DM Serif Display', serif; font-size: 2.6rem; color: var(--navy); margin-bottom: 6px; }
+    .astat-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+    /* ===== PROGRAMS ===== */
+    .programs-section { padding: 72px 32px; background: var(--white); }
+    .programs-header { margin-bottom: 48px; }
+    .programs-header h2 { font-size: 2.4rem; color: var(--navy); margin-bottom: 10px; }
+    .programs-header p { color: var(--gray); max-width: 560px; }
+    .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .program-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--cream-dark);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .program-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .program-img {
+      height: 200px;
+      background: linear-gradient(135deg, #0C1F3F 0%, #1A7A7A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .program-body { padding: 28px; }
+    .program-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .program-body h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 10px; }
+    .program-body p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; margin-bottom: 22px; }
+
+    /* ===== BOOK ===== */
+    .book-section { padding: 72px 32px; background: var(--cream); }
+    .book-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .book-text h2 { font-size: 2.4rem; color: var(--navy); margin-bottom: 16px; }
+    .book-text p { font-size: 0.98rem; color: var(--gray); line-height: 1.8; margin-bottom: 12px; }
+    .book-features { list-style: none; margin: 24px 0 32px; display: flex; flex-direction: column; gap: 10px; }
+    .book-features li {
+      font-size: 0.92rem;
+      color: var(--dark-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .book-features li::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    .book-widget {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .book-widget-header {
+      background: var(--navy);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .book-widget-header span { color: var(--white); font-weight: 600; font-size: 0.92rem; }
+    .book-widget-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5dd6d6; }
+    .book-widget-body { padding: 20px 22px; }
+    .court-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .court-row:last-child { border-bottom: none; }
+    .court-name { font-weight: 600; font-size: 0.86rem; color: var(--navy); }
+    .court-slots { display: flex; gap: 5px; }
+    .slot { padding: 3px 9px; border-radius: 3px; font-size: 0.7rem; font-weight: 700; }
+    .slot-open { background: #e6f4ea; color: #2e7d32; }
+    .slot-taken { background: #fde8e8; color: #c62828; }
+    .book-widget-footer {
+      padding: 14px 22px;
+      background: var(--cream);
+      border-top: 1px solid var(--cream-dark);
+      text-align: center;
+    }
+
+    /* ===== EVENTS ===== */
+    .events-section { padding: 72px 32px; }
+    .events-header { margin-bottom: 40px; }
+    .events-header h2 { font-size: 2.4rem; color: var(--navy); margin-bottom: 8px; }
+    .events-header p { color: var(--gray); }
+    .event-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: 24px 28px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .event-row:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+    .event-date-block { text-align: center; }
+    .event-month { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+    .event-day { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); line-height: 1; }
+    .event-info h4 { font-size: 1.08rem; color: var(--navy); margin-bottom: 4px; }
+    .event-info p { font-size: 0.87rem; color: var(--gray); }
+    .event-badge { display: inline-block; padding: 5px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .badge-green { background: rgba(45,106,45,0.1); color: var(--green); }
+    .badge-navy { background: rgba(12,31,63,0.08); color: var(--navy); }
+    .badge-teal { background: rgba(26,122,122,0.1); color: var(--teal); }
+
+    /* ===== MEMBERSHIP ===== */
+    .membership-section { padding: 72px 32px; background: var(--navy); }
+    .membership-header { text-align: center; margin-bottom: 52px; }
+    .membership-header h2 { font-size: 2.4rem; color: var(--white); margin-bottom: 12px; }
+    .membership-header p { color: rgba(255,255,255,0.5); max-width: 520px; margin: 0 auto; }
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .membership-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: transform var(--transition), background var(--transition);
+      position: relative;
+    }
+    .membership-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.08); }
+    .membership-card.featured { background: var(--green); border-color: var(--green); }
+    .membership-card.featured:hover { background: var(--green-light); }
+    .featured-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: #5dd6d6;
+      color: var(--navy);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .membership-type { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+    .membership-card.featured .membership-type { color: rgba(255,255,255,0.7); }
+    .membership-price { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: var(--white); line-height: 1; margin-bottom: 4px; }
+    .membership-period { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+    .membership-features { list-style: none; text-align: left; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .membership-features li { font-size: 0.87rem; color: rgba(255,255,255,0.72); display: flex; align-items: flex-start; gap: 8px; }
+    .membership-features li::before { content: '—'; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+    .membership-card.featured .membership-features li { color: rgba(255,255,255,0.9); }
+
+    /* ===== CONTACT ===== */
+    .contact-section { padding: 72px 32px; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+    .contact-title { font-size: 2.4rem; color: var(--navy); margin-bottom: 18px; }
+    .contact-text { font-size: 0.96rem; color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
+    .contact-detail { display: flex; flex-direction: column; gap: 16px; }
+    .contact-detail-item { font-size: 0.9rem; color: var(--dark-text); }
+    .contact-detail-item strong { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 2px; }
+    .contact-form { background: var(--cream); border-radius: var(--radius); padding: 40px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark-text);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(12,31,63,0.08); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-confirm { display: none; background: #e6f4ea; border: 1.5px solid #4caf50; border-radius: 6px; padding: 14px 18px; margin-top: 14px; color: #2d7a40; font-weight: 600; font-size: 0.9rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--navy); padding: 48px 32px 28px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; margin-bottom: 36px; }
+    .footer-brand img { height: 72px; width: auto; margin-bottom: 14px; }
+    .footer-brand p { color: rgba(255,255,255,0.4); font-size: 0.86rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; font-family: 'DM Sans', sans-serif; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.55); font-size: 0.86rem; transition: color var(--transition); cursor: pointer; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+    .footer-bottom a { color: rgba(255,255,255,0.25); font-size: 0.8rem; transition: color var(--transition); }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.55); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .tab-bar { display: none; }
+      .mobile-header { display: flex; }
+      .about-inner, .book-inner, .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+      .programs-grid, .membership-grid { grid-template-columns: 1fr 1fr; }
+      .home-stats, .home-cards { grid-template-columns: 1fr 1fr; }
+      .about-stats-row { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .home-banner h2 { font-size: 2.2rem; }
+      .header-logo img { height: 220px; }
+      .header-name { font-size: 1.4rem; }
+    }
+    @media (max-width: 560px) {
+      .programs-grid, .membership-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .event-row { grid-template-columns: 56px 1fr; }
+      .event-badge { display: none; }
+      .home-stats, .home-cards, .about-stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== SITE HEADER ===== -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-logo">
+      <img src="logo.png" alt="Lakeside Racquet Club" />
+    </div>
+    <div class="header-name">Lakeside Racquet Club</div>
+    <div class="header-est">Est. 1987 &nbsp;·&nbsp; Where Champions Are Made</div>
+  </div>
+
+  <!-- Desktop tabs -->
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-link active" data-target="home" role="tab">Home</button>
+    <button class="tab-link" data-target="about" role="tab">About</button>
+    <button class="tab-link" data-target="programs" role="tab">Programs</button>
+    <button class="tab-link" data-target="book" role="tab">Book a Court</button>
+    <button class="tab-link" data-target="events" role="tab">Events</button>
+    <button class="tab-link" data-target="membership" role="tab">Membership</button>
+    <button class="tab-link" data-target="contact" role="tab">Contact</button>
+  </nav>
+
+  <!-- Mobile tab selector -->
+  <div class="mobile-header">
+    <span class="mobile-tab-label" id="mobile-tab-label">Home</span>
+    <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="active" data-target="home">Home</button>
+    <button data-target="about">About</button>
+    <button data-target="programs">Programs</button>
+    <button data-target="book">Book a Court</button>
+    <button data-target="events">Events</button>
+    <button data-target="membership">Membership</button>
+    <button data-target="contact">Contact</button>
+  </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="page-section active">
+  <div class="home-banner">
+    <div class="home-banner-content">
+      <h2>Welcome to Lakeside</h2>
+      <p>World-class courts, expert coaching, and a community built on a love of the game.</p>
+      <div class="home-btns">
+        <button class="btn btn-white" data-target="membership" onclick="switchTab('membership')">Join the Club</button>
+        <button class="btn btn-outline-white" data-target="programs" onclick="switchTab('programs')">View Programs</button>
+      </div>
+    </div>
+  </div>
+  <div class="home-stats">
+    <div class="home-stat">
+      <div class="home-stat-num">8</div>
+      <div class="home-stat-label">Courts</div>
+    </div>
+    <div class="home-stat">
+      <div class="home-stat-num">400+</div>
+      <div class="home-stat-label">Members</div>
+    </div>
+    <div class="home-stat">
+      <div class="home-stat-num">37</div>
+      <div class="home-stat-label">Years</div>
+    </div>
+    <div class="home-stat">
+      <div class="home-stat-num">12</div>
+      <div class="home-stat-label">Coaches</div>
+    </div>
+  </div>
+  <div class="home-welcome">
+    <span class="section-label">The Club</span>
+    <h3>More than a club.<br /><em>A community.</em></h3>
+    <p>Lakeside Racquet Club has been the heartbeat of competitive and recreational tennis in the region for nearly four decades. Our courts sit along the water's edge, offering a playing experience unlike anything else in the area.</p>
+    <button class="btn btn-navy" onclick="switchTab('about')">Learn More About Us</button>
+  </div>
+  <div class="home-cards">
+    <div class="home-card" onclick="switchTab('programs')">
+      <div class="home-card-num">Programs</div>
+      <h4>Adult, Junior &amp; Private</h4>
+      <p>Group clinics, junior academy, and 1-on-1 lessons for all skill levels.</p>
+    </div>
+    <div class="home-card" onclick="switchTab('book')">
+      <div class="home-card-num">Book a Court</div>
+      <h4>Reserve Online Instantly</h4>
+      <p>Real-time availability through Court Reserve. Members book 7 days ahead.</p>
+    </div>
+    <div class="home-card" onclick="switchTab('events')">
+      <div class="home-card-num">Events</div>
+      <h4>Tournaments &amp; Socials</h4>
+      <p>Spring Open, Junior Championship, member mixers and more all season.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="about" class="page-section">
+  <div class="about-section">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <span class="section-label">About the Club</span>
+          <h2>A tradition of<br />excellence since 1987.</h2>
+          <p>Lakeside Racquet Club was founded with a simple mission: create a world-class tennis facility that feels like home. Nearly four decades later, that mission drives everything we do.</p>
+          <p>Our courts sit along the water's edge, offering a playing experience unlike anything else in the region. From our certified coaching staff to our meticulously maintained facilities, every detail is designed to help you play your best.</p>
+          <button class="btn btn-navy" onclick="switchTab('membership')" style="margin-top:8px;">Become a Member</button>
+        </div>
+        <div class="about-photo">[Club Photo]</div>
+      </div>
+      <div class="about-stats-row">
+        <div class="astat"><div class="astat-num">8</div><div class="astat-label">Courts</div></div>
+        <div class="astat"><div class="astat-num">400+</div><div class="astat-label">Members</div></div>
+        <div class="astat"><div class="astat-num">37</div><div class="astat-label">Years Operating</div></div>
+        <div class="astat"><div class="astat-num">12</div><div class="astat-label">Certified Coaches</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRAMS ===== -->
+<div id="programs" class="page-section">
+  <div class="programs-section">
+    <div class="container">
+      <div class="programs-header">
+        <span class="section-label">Programs &amp; Clinics</span>
+        <h2>Find your game.</h2>
+        <p>From beginner fundamentals to advanced competitive training — we have a program for every stage of your game.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-img">[Adult Clinic Photo]</div>
+          <div class="program-body">
+            <div class="program-tag">All Levels</div>
+            <h3>Adult Clinics</h3>
+            <p>Group sessions for adult players at every skill level. Focus on stroke mechanics, court positioning, and match strategy in a fun, social atmosphere.</p>
+            <button class="btn btn-navy" onclick="switchTab('contact')" style="font-size:0.82rem; padding:9px 20px;">Register</button>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-img">[Junior Academy Photo]</div>
+          <div class="program-body">
+            <div class="program-tag">Ages 6–18</div>
+            <h3>Junior Academy</h3>
+            <p>Our flagship junior program builds technically sound, mentally tough players. Progressive curriculum from red ball fundamentals through tournament-level training.</p>
+            <button class="btn btn-navy" onclick="switchTab('contact')" style="font-size:0.82rem; padding:9px 20px;">Register</button>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-img">[Private Lesson Photo]</div>
+          <div class="program-body">
+            <div class="program-tag">1-on-1</div>
+            <h3>Private Lessons</h3>
+            <p>Personalized coaching sessions with our certified instructors. Tailored to your specific goals, schedule, and skill level. The fastest way to elevate your game.</p>
+            <button class="btn btn-navy" onclick="switchTab('contact')" style="font-size:0.82rem; padding:9px 20px;">Book a Lesson</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOK A COURT ===== -->
+<div id="book" class="page-section">
+  <div class="book-section">
+    <div class="container">
+      <div class="book-inner">
+        <div class="book-text">
+          <span class="section-label">Court Reservations</span>
+          <h2>Book a Court<br />in Seconds.</h2>
+          <p>Members can reserve courts online 7 days in advance. Non-members can book up to 48 hours ahead. All reservations and payments handled securely through Court Reserve.</p>
+          <ul class="book-features">
+            <li>Real-time availability — no phone calls needed</li>
+            <li>Indoor and outdoor courts available year-round</li>
+            <li>90-minute sessions · Members from $15 · Guests from $30</li>
+            <li>Cancel up to 2 hours in advance for a full refund</li>
+          </ul>
+          <a href="https://www.courtreserve.com" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Book Now via Court Reserve</a>
+        </div>
+        <div class="book-widget">
+          <div class="book-widget-header">
+            <span>Today's Availability</span>
+            <span class="book-widget-badge">Powered by Court Reserve</span>
+          </div>
+          <div class="book-widget-body">
+            <div class="court-row">
+              <span class="court-name">Court 1 — Indoor</span>
+              <div class="court-slots">
+                <span class="slot slot-open">9am</span>
+                <span class="slot slot-taken">11am</span>
+                <span class="slot slot-open">1pm</span>
+                <span class="slot slot-open">3pm</span>
+              </div>
+            </div>
+            <div class="court-row">
+              <span class="court-name">Court 2 — Indoor</span>
+              <div class="court-slots">
+                <span class="slot slot-taken">9am</span>
+                <span class="slot slot-open">11am</span>
+                <span class="slot slot-taken">1pm</span>
+                <span class="slot slot-open">3pm</span>
+              </div>
+            </div>
+            <div class="court-row">
+              <span class="court-name">Court 3 — Outdoor</span>
+              <div class="court-slots">
+                <span class="slot slot-open">9am</span>
+                <span class="slot slot-open">11am</span>
+                <span class="slot slot-open">1pm</span>
+                <span class="slot slot-taken">3pm</span>
+              </div>
+            </div>
+            <div class="court-row">
+              <span class="court-name">Court 4 — Outdoor</span>
+              <div class="court-slots">
+                <span class="slot slot-taken">9am</span>
+                <span class="slot slot-taken">11am</span>
+                <span class="slot slot-open">1pm</span>
+                <span class="slot slot-open">3pm</span>
+              </div>
+            </div>
+          </div>
+          <div class="book-widget-footer">
+            <a href="https://www.courtreserve.com" target="_blank" rel="noopener noreferrer" class="btn btn-navy" style="font-size:0.82rem; padding:9px 24px;">View Full Schedule &amp; Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EVENTS ===== -->
+<div id="events" class="page-section">
+  <div class="events-section">
+    <div class="container">
+      <div class="events-header">
+        <span class="section-label">Upcoming Events</span>
+        <h2>On the Calendar</h2>
+        <p>Tournaments, social mixers, clinics, and more. There's always something happening at Lakeside.</p>
+      </div>
+      <div class="events-list">
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-month">Apr</div>
+            <div class="event-day">5</div>
+          </div>
+          <div class="event-info">
+            <h4>Spring Open Tournament</h4>
+            <p>Open to all members and guests · Singles &amp; Doubles divisions · Prizes awarded</p>
+          </div>
+          <span class="event-badge badge-green">Tournament</span>
+        </div>
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-month">Apr</div>
+            <div class="event-day">19</div>
+          </div>
+          <div class="event-info">
+            <h4>Member Social &amp; Round Robin</h4>
+            <p>Meet fellow members, play casual round robin, enjoy food &amp; drinks on the lakeside patio</p>
+          </div>
+          <span class="event-badge badge-teal">Social</span>
+        </div>
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-month">May</div>
+            <div class="event-day">3</div>
+          </div>
+          <div class="event-info">
+            <h4>Junior Championship Day</h4>
+            <p>Annual junior tournament for all academy players · Age group divisions · Families welcome</p>
+          </div>
+          <span class="event-badge badge-navy">Junior</span>
+        </div>
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-month">May</div>
+            <div class="event-day">17</div>
+          </div>
+          <div class="event-info">
+            <h4>Adult Beginner Clinic Day</h4>
+            <p>Free introductory clinic for new players · Equipment provided · No experience required</p>
+          </div>
+          <span class="event-badge badge-green">Clinic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MEMBERSHIP ===== -->
+<div id="membership" class="page-section">
+  <div class="membership-section">
+    <div class="container">
+      <div class="membership-header">
+        <span class="section-label" style="color:rgba(255,255,255,0.4); -webkit-text-fill-color:rgba(255,255,255,0.4);">Join the Club</span>
+        <h2>Choose Your Membership</h2>
+        <p>All memberships include full facility access, priority booking, and exclusive member events.</p>
+      </div>
+      <div class="membership-grid">
+        <div class="membership-card">
+          <div class="membership-type">Day Pass</div>
+          <div class="membership-price">$25</div>
+          <div class="membership-period">per visit</div>
+          <ul class="membership-features">
+            <li>Court access (subject to availability)</li>
+            <li>Locker room access</li>
+            <li>Racquet rental available</li>
+            <li>48hr advance booking</li>
+          </ul>
+          <button class="btn btn-outline-white" onclick="switchTab('contact')" style="width:100%; text-align:center; font-size:0.84rem;">Get Started</button>
+        </div>
+        <div class="membership-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <div class="membership-type">Season Member</div>
+          <div class="membership-price">$299</div>
+          <div class="membership-period">per year</div>
+          <ul class="membership-features">
+            <li>Unlimited court access</li>
+            <li>7-day advance booking</li>
+            <li>10% off all clinics &amp; lessons</li>
+            <li>Access to member-only events</li>
+            <li>Locker room &amp; equipment storage</li>
+          </ul>
+          <button class="btn btn-navy" onclick="switchTab('contact')" style="width:100%; text-align:center; font-size:0.84rem;">Join Now</button>
+        </div>
+        <div class="membership-card">
+          <div class="membership-type">Family</div>
+          <div class="membership-price">$499</div>
+          <div class="membership-period">per year</div>
+          <ul class="membership-features">
+            <li>Everything in Season</li>
+            <li>Up to 4 household members</li>
+            <li>Free junior clinic enrollment</li>
+            <li>Priority event registration</li>
+          </ul>
+          <button class="btn btn-outline-white" onclick="switchTab('contact')" style="width:100%; text-align:center; font-size:0.84rem;">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div id="contact" class="page-section">
+  <div class="contact-section">
+    <div class="container">
+      <div class="contact-inner">
+        <div>
+          <span class="section-label">Get In Touch</span>
+          <h2 class="contact-title">We'd love to<br />have you here.</h2>
+          <p class="contact-text">Questions about membership, programs, or events? Reach out and we'll get back to you within one business day.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-item">
+              <strong>Address</strong>
+              100 Lakeside Drive, Anytown, PA 00000
+            </div>
+            <div class="contact-detail-item">
+              <strong>Hours</strong>
+              Mon – Fri 7:00 AM – 10:00 PM &nbsp;·&nbsp; Sat – Sun 7:00 AM – 9:00 PM
+            </div>
+            <div class="contact-detail-item">
+              <strong>Email</strong>
+              info@lakesideracquetclub.com
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="con-first">First Name *</label>
+                <input type="text" id="con-first" name="firstName" required placeholder="Jane" />
+              </div>
+              <div class="form-group">
+                <label for="con-last">Last Name *</label>
+                <input type="text" id="con-last" name="lastName" required placeholder="Smith" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="con-email">Email *</label>
+              <input type="email" id="con-email" name="email" required placeholder="jane@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="con-topic">Topic</label>
+              <select id="con-topic" name="topic">
+                <option value="">— Select —</option>
+                <option>Membership Inquiry</option>
+                <option>Program Registration</option>
+                <option>Private Lesson Booking</option>
+                <option>Event Information</option>
+                <option>General Question</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="con-message">Message *</label>
+              <textarea id="con-message" name="message" required placeholder="Your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-navy" style="width:100%;">Send Message</button>
+            <div class="form-confirm" id="contact-confirm">Thank you! We'll be in touch within one business day.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Lakeside Racquet Club" />
+      <p>A premier tennis community at the water's edge. Playing with purpose since 1987.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="switchTab('home')">Home</a></li>
+        <li><a onclick="switchTab('about')">About</a></li>
+        <li><a onclick="switchTab('programs')">Programs</a></li>
+        <li><a onclick="switchTab('book')">Book a Court</a></li>
+        <li><a onclick="switchTab('events')">Events</a></li>
+        <li><a onclick="switchTab('membership')">Membership</a></li>
+        <li><a onclick="switchTab('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a>100 Lakeside Drive</a></li>
+        <li><a>Anytown, PA 00000</a></li>
+        <li><a href="mailto:info@lakesideracquetclub.com">info@lakesideracquetclub.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Lakeside Racquet Club. All rights reserved.</p>
+    <a href="https://hextix-web.netlify.app">Built by Hextix Web Development</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+
+  function switchTab(target) {
+    // Hide all sections
+    document.querySelectorAll('.page-section').forEach(function (s) {
+      s.classList.remove('active');
+    });
+    // Show target
+    var section = document.getElementById(target);
+    if (section) section.classList.add('active');
+
+    // Update desktop tabs
+    document.querySelectorAll('.tab-link').forEach(function (t) {
+      t.classList.toggle('active', t.getAttribute('data-target') === target);
+    });
+
+    // Update mobile menu buttons
+    document.querySelectorAll('.mobile-menu button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-target') === target);
+    });
+
+    // Update mobile label
+    var activeBtn = document.querySelector('.tab-link[data-target="' + target + '"]');
+    if (activeBtn) {
+      document.getElementById('mobile-tab-label').textContent = activeBtn.textContent;
+    }
+
+    // Close mobile menu
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
+
+    // Scroll to top of content
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Expose globally for inline onclick
+  window.switchTab = switchTab;
+
+  // Desktop tab clicks
+  document.querySelectorAll('.tab-link').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      switchTab(tab.getAttribute('data-target'));
+    });
+  });
+
+  // Mobile menu button clicks
+  document.querySelectorAll('.mobile-menu button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      switchTab(btn.getAttribute('data-target'));
+    });
+  });
+
+  // Hamburger
+  var hamburger = document.querySelector('.hamburger');
+  var mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', function () {
+    var exp = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!exp));
+    mobileMenu.classList.toggle('open', !exp);
+  });
+
+  // Contact form
+  var form = document.getElementById('contact-form');
+  var confirm = document.getElementById('contact-confirm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      if (!f.value.trim()) {
+        valid = false;
+        f.style.borderColor = '#ef4444';
+        f.addEventListener('input', function () { f.style.borderColor = ''; }, { once: true });
+      }
+    });
+    if (!valid) return;
+    var data = new FormData(form);
+    var lines = [];
+    data.forEach(function (v, k) { lines.push(k + ': ' + v); });
+    var subject = encodeURIComponent('Lakeside Racquet Club — Website Inquiry');
+    var body = encodeURIComponent(lines.join('\n'));
+    window.location.href = 'mailto:info@lakesideracquetclub.com?subject=' + subject + '&body=' + body;
+    confirm.style.display = 'block';
+    form.querySelectorAll('input, select, textarea').forEach(function (el) { el.value = ''; });
+    setTimeout(function () { confirm.style.display = 'none'; }, 8000);
+  });
+
+})();
+</script>
+
+</body>
+</html>
